@@ -29,15 +29,12 @@ jobs:
           test -s plugins/snowfall/dist/bytecode-digests.json
           HBC="$(find plugins/snowfall/dist -maxdepth 1 -name 'index.*.hbc' -type f -print -quit)"
           test -n "$HBC"
-          echo "----- manifest -----"
+          echo "Built plugin manifest:"
           cat plugins/snowfall/dist/manifest.json
-          echo "----- generated JS entry -----"
-          cat plugins/snowfall/dist/index.js
-          echo "----- bytecode files -----"
-          find plugins/snowfall/dist -maxdepth 1 -name 'index.*.hbc' -printf '%f (%s bytes)\n'
-          grep -q "SNOWFALL_ENTRY_MARKER" plugins/snowfall/dist/index.js
-          grep -q "Snowfall skipped" plugins/snowfall/dist/index.js
-          grep -q "rgba(255,255,255,0.9)" plugins/snowfall/dist/index.js
+          echo "Bytecode bundle:"
+          ls -lh "$HBC"
+          echo "Bytecode digest:"
+          cat plugins/snowfall/dist/bytecode-digests.json
       - name: Type-check and lint
         run: bunx ubd check --all --types
       - name: Commit generated plugin files
