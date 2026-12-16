@@ -1,7 +1,7 @@
 import { cloneElement, isValidElement, type ReactNode } from 'react';
 import { metro, patcher } from '@unbound-app/api';
 
-import { SnowfallOverlay } from './snowfall-overlay';
+import { SnowfallOverlay } from './components/snowfall-overlay';
 
 type ChatScrollProps = {
   children?: ReactNode;
