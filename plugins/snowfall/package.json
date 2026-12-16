@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "bunx @unbound-app/cli build --plugin plugins/snowfall"
+    "build": "bunx @unbound-app/cli build"
   },
   "devDependencies": {
     "@unbound-app/api": "latest",
