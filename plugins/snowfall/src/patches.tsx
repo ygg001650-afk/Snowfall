@@ -1,34 +1,33 @@
-import { cloneElement, isValidElement, type ReactNode } from 'react';
+import { View } from 'react-native';
 import { metro, patcher } from '@unbound-app/api';
 
 import { SnowfallOverlay } from '~/components/snowfall-overlay';
 
-type ChatScrollProps = {
-  children?: ReactNode;
-};
-
 /**
- * Keep the Metro lookup lazy so the patch waits until Discord loads chat.
- * The truthy guard also satisfies the SDK's optional lookup result type.
+ * Adds the snowfall to Discord's message renderer, not the keyboard or input.
+ * The overlay is the first child so it sits behind the rendered chat content.
  */
 export function patchChatMessages(): void {
-  const ChatScroll = metro.findByName('KeyboardChatScrollView');
+  const MessagesRenderer = metro.findByFilePath(
+    'modules/messages/native/MessagesRenderer.tsx',
+  );
 
-  if (!ChatScroll) {
-    logger.warn('Snowfall: KeyboardChatScrollView is unavailable in this Discord build.');
+  if (!MessagesRenderer?.default) {
+    logger.warn('Snowfall skipped: Discord moved MessagesRenderer.');
     return;
   }
 
-  patcher.react.after(ChatScroll, ({ result }) => {
-    if (!isValidElement<ChatScrollProps>(result)) return;
-
-    return cloneElement(
-      result,
-      {},
-      <>
-        <SnowfallOverlay />
-        {result.props.children}
-      </>,
-    );
-  });
+  patcher.react.after(MessagesRenderer, 'default', ({ result }) => (
+    <View
+      pointerEvents="box-none"
+      style={{
+        flex: 1,
+        position: 'relative',
+        overflow: 'hidden',
+      }}
+    >
+      <SnowfallOverlay />
+      {result}
+    </View>
+  ));
 }
