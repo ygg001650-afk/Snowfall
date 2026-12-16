@@ -162,18 +162,24 @@ function SnowfallOverlay() {
             height: height
         })));
 }/**
- * Keep the Metro lookup lazy so the patch waits until Discord loads chat.
- * The truthy guard also satisfies the SDK's optional lookup result type.
+ * Adds the snowfall to Discord's message renderer, not the keyboard or input.
+ * The overlay is the first child so it sits behind the rendered chat content.
  */ function patchChatMessages() {
-    var ChatScroll = unbound.metro.findByName('KeyboardChatScrollView');
-    if (!ChatScroll) {
-        logger.warn('Snowfall: KeyboardChatScrollView is unavailable in this Discord build.');
+    var MessagesRenderer = unbound.metro.findByFilePath('modules/messages/native/MessagesRenderer.tsx');
+    if (!MessagesRenderer?.default) {
+        logger.warn('Snowfall skipped: Discord moved MessagesRenderer.');
         return;
     }
-    unbound.patcher.react.after(ChatScroll, (param)=>{
+    unbound.patcher.react.after(MessagesRenderer, 'default', (param)=>{
         var result = param.result;
-        if (!/*#__PURE__*/ React.isValidElement(result)) return;
-        return /*#__PURE__*/ React.cloneElement(result, {}, /*#__PURE__*/ React.createElement(React.Fragment, null, /*#__PURE__*/ React.createElement(SnowfallOverlay, null), result.props.children));
+        return /*#__PURE__*/ React.createElement(ReactNative.View, {
+            pointerEvents: "box-none",
+            style: {
+                flex: 1,
+                position: 'relative',
+                overflow: 'hidden'
+            }
+        }, /*#__PURE__*/ React.createElement(SnowfallOverlay, null), result);
     });
 }function start() {
     patchChatMessages();

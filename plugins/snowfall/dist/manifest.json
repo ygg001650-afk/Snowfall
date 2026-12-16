@@ -8,13 +8,13 @@
       "id": "731278680067932242"
     }
   ],
-  "version": "0.1.3",
+  "version": "0.1.4",
   "unbound": {
     "min": "1.0.0"
   },
   "icon": "Snow",
   "main": "index.js",
   "bytecode": {
-    "98": "d8fdb378e4da223479be10ad5d88701616460eea90672ea78f550999002028c13ef826abbee9939a629092313c64cd5a52a67d8c421107aa5394e5783e284bf1"
+    "98": "b27f6ebff4e8e90a30e50b7cb08e7e424a3d16f8e657f09e3fa5335747d5af04926beeb24ed67472cd563ccdc86e057e93edc3c35e00bb0ec35320e8866efa1d"
   }
 }
