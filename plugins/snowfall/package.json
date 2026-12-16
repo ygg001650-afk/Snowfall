@@ -1,0 +1,14 @@
+{
+  "name": "snowfall",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bunx @unbound-app/cli build --plugin plugins/snowfall"
+  },
+  "devDependencies": {
+    "@unbound-app/api": "latest",
+    "@unbound-app/cli": "latest",
+    "@types/react": "^19.0.0",
+    "react-native": "latest"
+  }
+}
