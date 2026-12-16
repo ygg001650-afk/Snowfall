@@ -1,0 +1,15 @@
+{
+  "name": "snowfall-unbound-addons",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bunx @unbound-app/cli build --all",
+    "check": "bunx @unbound-app/cli check --all"
+  },
+  "devDependencies": {
+    "@unbound-app/api": "latest",
+    "@unbound-app/cli": "latest",
+    "@types/react": "^19.0.0",
+    "react-native": "latest"
+  }
+}
