@@ -34,7 +34,7 @@ jobs:
               throw new Error("No Hermes bytecode digest was generated for the plugin entry");
             }
             manifest.bytecode = entry.bytecode;
-            fs.writeFileSync(dir + "/manifest.json", JSON.stringify(manifest, null, 2) + "\\n");
+            fs.writeFileSync(dir + "/manifest.json", JSON.stringify(manifest, null, 2) + "\n");
           '
           test -s plugins/snowfall/dist/manifest.json
           test -s plugins/snowfall/dist/index.js
