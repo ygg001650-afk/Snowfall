@@ -6,8 +6,8 @@
     "plugins/*"
   ],
   "scripts": {
-    "build": "bunx @unbound-app/cli build plugins/snowfall",
-    "check": "bunx @unbound-app/cli check plugins/snowfall"
+    "build": "cd plugins/snowfall && bunx @unbound-app/cli build",
+    "check": "cd plugins/snowfall && bunx @unbound-app/cli check"
   },
   "devDependencies": {
     "@unbound-app/api": "latest",
