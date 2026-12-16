@@ -162,15 +162,12 @@ function SnowfallOverlay() {
             height: height
         })));
 }/**
- * Patches the keyboard-aware chat scroll component.
- * Resolve the Metro lookup immediately: patcher.react expects the actual
- * component, not Metro's lazy lookup handle.
+ * Keep the Metro lookup lazy so the patch waits until Discord loads chat.
+ * The truthy guard also satisfies the SDK's optional lookup result type.
  */ function patchChatMessages() {
-    var ChatScroll = unbound.metro.findByName('KeyboardChatScrollView', {
-        lazy: false
-    });
+    var ChatScroll = unbound.metro.findByName('KeyboardChatScrollView');
     if (!ChatScroll) {
-        logger.warn('Snowfall skipped: KeyboardChatScrollView was not found in this Discord build.');
+        logger.warn('Snowfall: KeyboardChatScrollView is unavailable in this Discord build.');
         return;
     }
     unbound.patcher.react.after(ChatScroll, (param)=>{
