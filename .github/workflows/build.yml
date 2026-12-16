@@ -24,28 +24,15 @@ jobs:
       - name: Build plugin
         run: |
           bunx ubd build
-          bun -e '
-            const fs = require("node:fs");
-            const dir = "plugins/snowfall/dist";
-            const manifest = JSON.parse(fs.readFileSync(dir + "/manifest.json", "utf8"));
-            const digests = JSON.parse(fs.readFileSync(dir + "/bytecode-digests.json", "utf8"));
-            const entry = digests[manifest.main];
-            if (!entry || !entry.bytecode || Object.keys(entry.bytecode).length === 0) {
-              throw new Error("No Hermes bytecode digest was generated for the plugin entry");
-            }
-            manifest.bytecode = entry.bytecode;
-            fs.writeFileSync(dir + "/manifest.json", JSON.stringify(manifest, null, 2) + "\n");
-          '
           test -s plugins/snowfall/dist/manifest.json
           test -s plugins/snowfall/dist/index.js
           test -s plugins/snowfall/dist/bytecode-digests.json
           HBC="$(find plugins/snowfall/dist -maxdepth 1 -name 'index.*.hbc' -type f -print -quit)"
           test -n "$HBC"
-          grep -q '"bytecode"' plugins/snowfall/dist/manifest.json
-          echo "Installable manifest:"
-          cat plugins/snowfall/dist/manifest.json
-          echo "Compiled bytecode:"
-          ls -lh "$HBC"
+          strings "$HBC" | grep -q "Snowfall skipped"
+          strings "$HBC" | grep -q "rgba(255,255,255,0.9)"
+          echo "Built bundle:"
+          ls -lh plugins/snowfall/dist/index.js "$HBC"
       - name: Type-check and lint
         run: bunx ubd check --all --types
       - name: Commit generated plugin files
@@ -56,5 +43,6 @@ jobs:
           git add -f plugins/snowfall/dist plugins/snowfall/src/unbound-settings.d.ts plugins/snowfall/src/unbound-i18n.d.ts
           if ! git diff --cached --quiet; then
             git commit -m "chore: build Snowfall plugin"
+            git pull --rebase origin main
             git push
           fi
