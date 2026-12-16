@@ -2,10 +2,15 @@
   "name": "snowfall",
   "private": true,
   "type": "module",
+  "scripts": {
+    "build": "rollup -c"
+  },
   "devDependencies": {
     "@unbound-app/api": "latest",
     "@unbound-app/cli": "latest",
     "@types/react": "^19.0.0",
-    "react-native": "latest"
+    "react": "^19.3.1",
+    "react-native": "latest",
+    "rollup": "^4.68.7"
   }
 }
