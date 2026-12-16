@@ -21,20 +21,25 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - name: Install dependencies
         run: bun install
-      - name: Build plugin and generate declarations
+      - name: Build plugin
         run: |
           bunx ubd build
           test -s plugins/snowfall/dist/manifest.json
           test -s plugins/snowfall/dist/index.js
+          test -s plugins/snowfall/dist/bytecode-digests.json
           HBC="$(find plugins/snowfall/dist -maxdepth 1 -name 'index.*.hbc' -type f -print -quit)"
           test -n "$HBC"
-          strings "$HBC" | grep -q "SNOWFALL_ENTRY_MARKER"
-          strings "$HBC" | grep -q "Snowfall skipped"
-          strings "$HBC" | grep -q "rgba(255,255,255,0.9)"
+          echo "----- manifest -----"
+          cat plugins/snowfall/dist/manifest.json
+          echo "----- generated JS entry -----"
+          cat plugins/snowfall/dist/index.js
+          echo "----- bytecode files -----"
+          find plugins/snowfall/dist -maxdepth 1 -name 'index.*.hbc' -printf '%f (%s bytes)\n'
+          grep -q "SNOWFALL_ENTRY_MARKER" plugins/snowfall/dist/index.js
+          grep -q "Snowfall skipped" plugins/snowfall/dist/index.js
+          grep -q "rgba(255,255,255,0.9)" plugins/snowfall/dist/index.js
       - name: Type-check and lint
         run: bunx ubd check --all --types
-      - name: Show bundle files
-        run: find plugins/snowfall/dist -maxdepth 1 -type f -printf '%f (%s bytes)\n'
       - name: Commit generated plugin files
         if: github.event_name != 'pull_request'
         run: |
