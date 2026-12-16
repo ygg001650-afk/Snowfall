@@ -2,9 +2,6 @@
   "name": "snowfall",
   "private": true,
   "type": "module",
-  "scripts": {
-    "build": "bunx @unbound-app/cli build"
-  },
   "devDependencies": {
     "@unbound-app/api": "latest",
     "@unbound-app/cli": "latest",
