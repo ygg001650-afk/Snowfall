@@ -20,7 +20,7 @@ jobs:
         run: bun install
       - name: Build plugin
         run: |
-          bunx @unbound-app/cli build
+          bunx @unbound-app/cli build plugins/snowfall
           echo "Generated files:"
           find plugins/snowfall/dist -maxdepth 2 -type f -print
           test -s plugins/snowfall/dist/manifest.json
