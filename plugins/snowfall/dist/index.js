@@ -162,11 +162,13 @@ function SnowfallOverlay() {
             height: height
         })));
 }/**
- * Adds snowfall to Discord's keyboard-aware chat scroll container.
- * The lookup uses a current Discord component name rather than an obsolete,
- * guessed source path. If Discord renames it, the plugin safely does nothing.
+ * Patches the keyboard-aware chat scroll component.
+ * Resolve the Metro lookup immediately: patcher.react expects the actual
+ * component, not Metro's lazy lookup handle.
  */ function patchChatMessages() {
-    var ChatScroll = unbound.metro.findByName('KeyboardChatScrollView');
+    var ChatScroll = unbound.metro.findByName('KeyboardChatScrollView', {
+        lazy: false
+    });
     if (!ChatScroll) {
         logger.warn('Snowfall skipped: KeyboardChatScrollView was not found in this Discord build.');
         return;
