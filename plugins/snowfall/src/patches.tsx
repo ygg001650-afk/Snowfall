@@ -3,38 +3,32 @@ import { metro, patcher } from '@unbound-app/api';
 
 import { SnowfallOverlay } from './snowfall-overlay';
 
-type ChatProps = {
+type ChatScrollProps = {
   children?: ReactNode;
 };
 
 /**
- * Adds a non-interactive animated layer as the first child of the chat message
- * container, so message rows remain above it and keep receiving touches.
- *
- * The Discord internal path can change between app versions. If this lookup
- * stops matching, the plugin logs a warning and safely does nothing.
+ * Adds snowfall to Discord's keyboard-aware chat scroll container.
+ * The lookup uses a current Discord component name rather than an obsolete,
+ * guessed source path. If Discord renames it, the plugin safely does nothing.
  */
 export function patchChatMessages(): void {
-  const ChatMessages = metro.findByFilePath(
-    'modules/channel/ChannelMessages.tsx',
-  );
+  const ChatScroll = metro.findByName('KeyboardChatScrollView');
 
-  if (!ChatMessages) {
-    logger.warn('Snowfall could not find the chat message container. Discord may have changed its module path.');
+  if (!ChatScroll) {
+    logger.warn('Snowfall skipped: KeyboardChatScrollView was not found in this Discord build.');
     return;
   }
 
-  patcher.react.after(ChatMessages, 'default', ({ result }) => {
-    if (!isValidElement<ChatProps>(result)) return;
-
-    const children = result.props.children;
+  patcher.react.after(ChatScroll, ({ result }) => {
+    if (!isValidElement<ChatScrollProps>(result)) return;
 
     return cloneElement(
       result,
-      { style: [result.props.style, { position: 'relative' }] },
+      {},
       <>
         <SnowfallOverlay />
-        {children}
+        {result.props.children}
       </>,
     );
   });
