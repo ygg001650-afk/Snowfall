@@ -2,15 +2,7 @@ import { unbound } from '@unbound-app/cli/rollup';
 
 const config = unbound(import.meta.url);
 
-config.plugins.push({
-  name: 'snowfall-debug-final-chunk',
-  generateBundle(_options, bundle) {
-    for (const chunk of Object.values(bundle)) {
-      if (chunk.type === 'chunk') {
-        console.log('SNOWFALL_FINAL_CHUNK', chunk.code);
-      }
-    }
-  },
-});
+// The client consumes lifecycle exports at runtime; keep them in the IIFE bundle.
+config.treeshake = false;
 
 export default config;
