@@ -9,6 +9,7 @@ type ChatScrollProps = {
 
 /**
  * Keep the Metro lookup lazy so the patch waits until Discord loads chat.
+ * The truthy guard also satisfies the SDK's optional lookup result type.
  */
 export function patchChatMessages(): void {
   const ChatScroll = metro.findByName('KeyboardChatScrollView');
