@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Animated, View } from 'react-native';
+import { Animated, View, useWindowDimensions } from 'react-native';
 import { settings } from '@unbound-app/settings';
 
 type Density = 'light' | 'medium' | 'heavy';
@@ -10,22 +10,30 @@ const FLAKE_COUNTS: Record<Density, number> = {
   heavy: 34,
 };
 
-function Snowflake({ index }: { index: number }) {
+function Snowflake({ index, height }: { index: number; height: number }) {
   const progress = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     const duration = 6500 + ((index * 431) % 4200);
     const animation = Animated.loop(
-      Animated.timing(progress, {
-        toValue: 1,
-        duration,
-        useNativeDriver: true,
-      }),
+      Animated.sequence([
+        Animated.delay((index * 173) % 1800),
+        Animated.timing(progress, {
+          toValue: 1,
+          duration,
+          useNativeDriver: true,
+        }),
+        Animated.timing(progress, {
+          toValue: 0,
+          duration: 0,
+          useNativeDriver: true,
+        }),
+      ]),
     );
 
     animation.start();
     return () => animation.stop();
-  }, [index, progress]);
+  }, [height, index, progress]);
 
   const left = (index * 37.7) % 100;
   const size = 2 + (index % 4);
@@ -50,7 +58,7 @@ function Snowflake({ index }: { index: number }) {
           {
             translateY: progress.interpolate({
               inputRange: [0, 1],
-              outputRange: [-12, 680],
+              outputRange: [-12, height],
             }),
           },
           {
@@ -66,6 +74,8 @@ function Snowflake({ index }: { index: number }) {
 }
 
 export function SnowfallOverlay() {
+  const { height } = useWindowDimensions();
+
   if (!settings.enabled) return null;
 
   const density = (settings.density ?? 'medium') as Density;
@@ -84,7 +94,7 @@ export function SnowfallOverlay() {
       }}
     >
       {Array.from({ length: count }, (_, index) => (
-        <Snowflake key={index} index={index} />
+        <Snowflake key={index} index={index} height={height} />
       ))}
     </View>
   );
