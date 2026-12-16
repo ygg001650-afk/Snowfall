@@ -3,6 +3,7 @@ name: Build Unbound plugin
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -14,25 +15,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
       - name: Install dependencies
         run: bun install
-      - name: Check and build plugin
+      - name: Type-check and lint
+        run: bunx ubd check --all --types
+      - name: Build plugin
         run: |
-          bunx @unbound-app/cli check --all --types
-          bunx @unbound-app/cli build
+          bunx ubd build
           test -s plugins/snowfall/dist/manifest.json
           test -s plugins/snowfall/dist/index.js
-          echo "Built manifest:"
-          cat plugins/snowfall/dist/manifest.json
-          echo "Generated files:"
-          find plugins/snowfall/dist -maxdepth 3 -type f -print
+          test -n "$(find plugins/snowfall/dist -maxdepth 1 -name 'index.*.hbc' -type f -print -quit)"
+          echo "Bundle files:"
+          find plugins/snowfall/dist -maxdepth 1 -type f -printf '%f (%s bytes)\n'
       - name: Commit generated plugin files
+        if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add plugins/snowfall/dist
+          git add -f plugins/snowfall/dist plugins/snowfall/src/unbound-settings.d.ts plugins/snowfall/src/unbound-i18n.d.ts
           if ! git diff --cached --quiet; then
             git commit -m "chore: build Snowfall plugin"
             git push
