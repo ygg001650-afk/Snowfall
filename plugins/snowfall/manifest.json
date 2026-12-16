@@ -1,0 +1,17 @@
+{
+  "id": "ygg001650.snowfall",
+  "name": "Snowfall",
+  "description": "A gentle snowfall behind Discord chat messages.",
+  "authors": [
+    {
+      "name": "ygg001650-afk",
+      "id": "000000000000000000"
+    }
+  ],
+  "version": "0.1.0",
+  "unbound": {
+    "min": "1.0.0"
+  },
+  "icon": "Snow",
+  "main": "index.tsx"
+}
