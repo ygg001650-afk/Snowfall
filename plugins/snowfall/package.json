@@ -3,14 +3,19 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "rollup -c"
+    "build": "rollup -c",
+    "lint": "oxlint",
+    "test": "bun test"
   },
   "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "^19.2.7",
     "@unbound-app/api": "latest",
     "@unbound-app/cli": "latest",
-    "@types/react": "^19.0.0",
+    "oxlint": "^1.91.0",
     "react": "^19.3.1",
-    "react-native": "latest",
-    "rollup": "^4.68.7"
+    "react-native": "^0.86.0",
+    "rollup": "^4.68.7",
+    "typescript": "^7.0.2"
   }
 }
