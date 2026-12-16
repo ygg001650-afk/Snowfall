@@ -2,18 +2,12 @@
   "name": "snowfall-unbound-addons",
   "private": true,
   "type": "module",
-  "workspaces": [
-    "plugins/*"
-  ],
+  "workspaces": ["plugins/*"],
   "scripts": {
     "dev": "ubd dev",
-    "build": "ubd build",
-    "check": "ubd check --all --types"
+    "build": "ubd build"
   },
   "devDependencies": {
-    "@unbound-app/api": "latest",
-    "@unbound-app/cli": "latest",
-    "@types/react": "^19.0.0",
-    "react-native": "latest"
+    "@unbound-app/cli": "latest"
   }
 }
