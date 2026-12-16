@@ -6,8 +6,9 @@
     "plugins/*"
   ],
   "scripts": {
-    "build": "cd plugins/snowfall && bunx @unbound-app/cli build",
-    "check": "cd plugins/snowfall && bunx @unbound-app/cli check"
+    "dev": "ubd dev",
+    "build": "ubd build",
+    "check": "ubd check --all --types"
   },
   "devDependencies": {
     "@unbound-app/api": "latest",
