@@ -2,10 +2,12 @@
   "name": "snowfall-unbound-addons",
   "private": true,
   "type": "module",
-  "workspaces": ["plugins/*"],
+  "workspaces": [
+    "plugins/*"
+  ],
   "scripts": {
-    "build": "bunx @unbound-app/cli build --plugin plugins/snowfall",
-    "check": "bunx @unbound-app/cli check --plugin plugins/snowfall"
+    "build": "cd plugins/snowfall && bunx @unbound-app/cli build",
+    "check": "cd plugins/snowfall && bunx @unbound-app/cli check"
   },
   "devDependencies": {
     "@unbound-app/api": "latest",
