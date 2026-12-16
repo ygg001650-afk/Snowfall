@@ -8,11 +8,15 @@ type ChatScrollProps = {
 };
 
 /**
- * Keep the Metro lookup lazy. Discord may not load the chat screen until
- * after the plugin starts, and the patcher can wait for that module.
+ * Keep the Metro lookup lazy so the patch waits until Discord loads chat.
  */
 export function patchChatMessages(): void {
   const ChatScroll = metro.findByName('KeyboardChatScrollView');
+
+  if (!ChatScroll) {
+    logger.warn('Snowfall: KeyboardChatScrollView is unavailable in this Discord build.');
+    return;
+  }
 
   patcher.react.after(ChatScroll, ({ result }) => {
     if (!isValidElement<ChatScrollProps>(result)) return;
