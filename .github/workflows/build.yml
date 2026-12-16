@@ -18,13 +18,16 @@ jobs:
           bun-version: latest
       - name: Install dependencies
         run: bun install
-      - name: Build plugin
+      - name: Check and build plugin
         run: |
-          bunx @unbound-app/cli build plugins/snowfall
-          echo "Generated files:"
-          find plugins/snowfall/dist -maxdepth 2 -type f -print
+          bunx @unbound-app/cli check --all --types
+          bunx @unbound-app/cli build
           test -s plugins/snowfall/dist/manifest.json
           test -s plugins/snowfall/dist/index.js
+          echo "Built manifest:"
+          cat plugins/snowfall/dist/manifest.json
+          echo "Generated files:"
+          find plugins/snowfall/dist -maxdepth 3 -type f -print
       - name: Commit generated plugin files
         run: |
           git config user.name "github-actions[bot]"
