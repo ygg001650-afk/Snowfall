@@ -4,7 +4,7 @@
   "type": "module",
   "workspaces": ["plugins/*"],
   "scripts": {
-    "build": "bunx @unbound-app/cli build plugins/snowfall",
+    "build": "bunx @unbound-app/cli build --plugin plugins/snowfall",
     "check": "bunx @unbound-app/cli check --plugin plugins/snowfall"
   },
   "devDependencies": {
