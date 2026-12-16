@@ -28,6 +28,7 @@ jobs:
           test -s plugins/snowfall/dist/index.js
           HBC="$(find plugins/snowfall/dist -maxdepth 1 -name 'index.*.hbc' -type f -print -quit)"
           test -n "$HBC"
+          strings "$HBC" | grep -q "SNOWFALL_ENTRY_MARKER"
           strings "$HBC" | grep -q "Snowfall skipped"
           strings "$HBC" | grep -q "rgba(255,255,255,0.9)"
       - name: Type-check and lint
