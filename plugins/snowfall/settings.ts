@@ -6,14 +6,14 @@ export default defineSettings({
     title: 'SNOWFALL_ENABLED',
     subtitle: 'SNOWFALL_ENABLED_SUBTITLE',
   }),
-  density: setting.select({
+  density: setting.choice({
     default: 'medium',
     title: 'SNOWFALL_DENSITY',
     subtitle: 'SNOWFALL_DENSITY_SUBTITLE',
-    options: [
-      { value: 'light', label: 'SNOWFALL_LIGHT' },
-      { value: 'medium', label: 'SNOWFALL_MEDIUM' },
-      { value: 'heavy', label: 'SNOWFALL_HEAVY' },
-    ],
+    options: {
+      light: 'SNOWFALL_LIGHT',
+      medium: 'SNOWFALL_MEDIUM',
+      heavy: 'SNOWFALL_HEAVY',
+    },
   }),
 });
