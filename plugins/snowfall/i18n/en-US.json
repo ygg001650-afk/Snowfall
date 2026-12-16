@@ -1,0 +1,9 @@
+{
+  "SNOWFALL_ENABLED": "Enable snowfall",
+  "SNOWFALL_ENABLED_SUBTITLE": "Show falling snow behind chat messages.",
+  "SNOWFALL_DENSITY": "Snow density",
+  "SNOWFALL_DENSITY_SUBTITLE": "Choose how many snowflakes appear.",
+  "SNOWFALL_LIGHT": "Light",
+  "SNOWFALL_MEDIUM": "Medium",
+  "SNOWFALL_HEAVY": "Heavy"
+}
